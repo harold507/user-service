@@ -1,0 +1,9 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: taskd
+      POSTGRES_PASSWORD: taskd
+      POSTGRES_DB: taskd
+    ports:
+      - '5433:5432'

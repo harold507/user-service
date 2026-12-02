@@ -6,6 +6,8 @@ const statusByCode: Record<string, number> = {
   EMAIL_ALREADY_USED: 409,
   INVALID_CREDENTIALS: 401,
   USER_NOT_FOUND: 404,
+  OFFER_NOT_FOUND: 404,
+  OFFER_FORBIDDEN: 403,
 };
 
 @Catch(DomainError)

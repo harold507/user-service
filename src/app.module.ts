@@ -1,3 +1,4 @@
+import { OffersModule } from "./offers/offers.module.js"; 
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 import { envSchema } from "./config/env.js";
@@ -11,8 +12,9 @@ import { UsersModule } from "./users/users.module.js";
     ConfigModule.forRoot({ isGlobal: true, validate: (config) => envSchema.parse(config) }),
     DatabaseModule,
     HealthModule,
-    AuthModule,
+    AuthModule,  
     UsersModule,
+    OffersModule,
   ],
 })
-export class AppModule {}
+export class AppModule {}  

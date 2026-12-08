@@ -1,3 +1,4 @@
+import { ProfileModule } from "./profile/profile.module.js";
 import { ApplicationsModule } from './applications/applications.module.js';
 import { OffersModule } from './offers/offers.module.js';
 import { Module } from '@nestjs/common';
@@ -20,6 +21,7 @@ import { UsersModule } from './users/users.module.js';
     UsersModule,
     OffersModule,
     ApplicationsModule,
+    ProfileModule,
   ],
 })
 export class AppModule {}

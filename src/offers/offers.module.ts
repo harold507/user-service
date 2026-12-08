@@ -6,5 +6,6 @@ import { OffersService } from "./offers.service.js";
 @Module({
   controllers: [OffersController],
   providers: [OffersService, OffersRepository],
+  exports: [OffersRepository],
 })
 export class OffersModule {}

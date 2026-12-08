@@ -8,8 +8,12 @@ const statusByCode: Record<string, number> = {
   USER_NOT_FOUND: 404,
   OFFER_NOT_FOUND: 404,
   OFFER_FORBIDDEN: 403,
+  OFFER_NOT_OPEN: 409,
+  ALREADY_APPLIED: 409,
+  CANNOT_APPLY_TO_OWN_OFFER: 403,
+  APPLICATION_NOT_FOUND: 404,
+  APPLICATION_NOT_PENDING: 409,
 };
-
 @Catch(DomainError)
 export class DomainErrorFilter implements ExceptionFilter {
   catch(error: DomainError, host: ArgumentsHost) {

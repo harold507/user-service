@@ -7,6 +7,8 @@ export type Offer = {
   title: string;
   description: string;
   status: OfferStatus;
+  budget: number | null;
+  deadline: string | null;
   createdAt: Date;
   updatedAt: Date;
 };

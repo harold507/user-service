@@ -13,3 +13,10 @@ export class OfferForbiddenError extends DomainError {
     super("Vous n'êtes pas le propriétaire de cette offre.");
   }
 }
+
+export class InvalidDeadlineError extends DomainError {
+  readonly code = "INVALID_DEADLINE";
+  constructor() {
+    super("La date limite ne peut pas être dans le passé.");
+  }
+}

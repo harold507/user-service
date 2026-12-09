@@ -1,3 +1,4 @@
+import { AttachmentsModule } from "./attachments/attachments.module.js";
 import { ProfileModule } from "./profile/profile.module.js";
 import { ApplicationsModule } from './applications/applications.module.js';
 import { OffersModule } from './offers/offers.module.js';
@@ -22,6 +23,7 @@ import { UsersModule } from './users/users.module.js';
     OffersModule,
     ApplicationsModule,
     ProfileModule,
+    AttachmentsModule,
   ],
 })
 export class AppModule {}

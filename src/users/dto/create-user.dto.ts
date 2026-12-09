@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsEmail, IsString, Matches, MaxLength, MinLength } from "class-validator";
+import { IsEmail, IsIn, IsString, Matches, MaxLength, MinLength } from "class-validator";
+import { USER_ROLES, type UserRole } from "../user.types.js";
 
 export class CreateUserDto {
   @ApiProperty({ example: "Kone" })
@@ -30,4 +31,8 @@ export class CreateUserDto {
   @MaxLength(128)
   @Matches(/(?=.*[A-Za-z])(?=.*\d)/, { message: "password must contain letters and digits" })
   password!: string;
+
+  @ApiProperty({ enum: USER_ROLES, example: "delegator" })
+  @IsIn(USER_ROLES)
+  role!: UserRole;
 }

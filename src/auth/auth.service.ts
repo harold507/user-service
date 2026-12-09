@@ -22,8 +22,9 @@ export class AuthService {
     const valid = await argon2.verify(user.passwordHash, password);
     if (!valid) throw new InvalidCredentialsError();
 
-    const payload: AuthenticatedUser = { sub: user.id, email: user.email };
+    // Le rôle est placé dans le jeton : les contrôles de droits le lisent sans appel à la base
+    const payload: AuthenticatedUser = { sub: user.id, email: user.email, role: user.role };
     const accessToken = await this.jwt.signAsync(payload);
     return { accessToken, expiresIn: this.config.getOrThrow<number>("JWT_EXPIRES_IN") };
   }
-}
+} 

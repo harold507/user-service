@@ -13,3 +13,10 @@ export class UserNotFoundError extends DomainError {
     super("Utilisateur introuvable.");
   }
 }
+
+export class RoleForbiddenError extends DomainError {
+  readonly code = "ROLE_FORBIDDEN";
+  constructor() {
+    super("Cette action est réservée à un autre type de compte.");
+  }
+}

@@ -4,6 +4,7 @@ import {
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { CurrentUser, type AuthenticatedUser } from "../auth/current-user.decorator.js";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
+import { RoleForbiddenError } from "../users/user.errors.js";
 import { CreateOfferDto } from "./dto/create-offer.dto.js";
 import { UpdateOfferDto } from "./dto/update-offer.dto.js";
 import { OfferResponseDto, toOfferResponse } from "./dto/offer-response.dto.js";
@@ -16,13 +17,14 @@ import { OffersService } from "./offers.service.js";
 export class OffersController {
   constructor(private readonly offersService: OffersService) {}
 
-  // POST /api/v1/offers
+  // POST /api/v1/offers : réservé aux délégueurs
   @Post()
   @HttpCode(201)
   async create(
     @Body() dto: CreateOfferDto,
     @CurrentUser() current: AuthenticatedUser,
   ): Promise<OfferResponseDto> {
+    if (current.role !== "delegator") throw new RoleForbiddenError();
     return toOfferResponse(await this.offersService.create(current.sub, dto));
   }
 

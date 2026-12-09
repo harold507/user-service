@@ -4,6 +4,7 @@ import {
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { CurrentUser, type AuthenticatedUser } from "../auth/current-user.decorator.js";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
+import { RoleForbiddenError } from "../users/user.errors.js";
 import { ApplicationsService } from "./applications.service.js";
 import { CreateApplicationDto } from "./forms/create-application.dto.js";
 import { ApplicationResponseDto, toApplicationResponse } from "./forms/application-response.dto.js";
@@ -15,7 +16,7 @@ import { ApplicationResponseDto, toApplicationResponse } from "./forms/applicati
 export class ApplicationsController {
   constructor(private readonly applicationsService: ApplicationsService) {}
 
-  // POST /api/v1/offers/:offerId/applications : candidater
+  // POST /api/v1/offers/:offerId/applications : réservé aux collaborateurs
   @Post()
   @HttpCode(201)
   async apply(
@@ -23,6 +24,7 @@ export class ApplicationsController {
     @Body() dto: CreateApplicationDto,
     @CurrentUser() current: AuthenticatedUser,
   ): Promise<ApplicationResponseDto> {
+    if (current.role !== "collaborator") throw new RoleForbiddenError();
     const application = await this.applicationsService.apply(offerId, current.sub, dto);
     return toApplicationResponse(application);
   }
@@ -37,7 +39,7 @@ export class ApplicationsController {
     return applications.map(toApplicationResponse);
   }
 
-  // POST /api/v1/offers/:offerId/applications/:applicationId/accept : accepter (tâche 5)
+  // POST /api/v1/offers/:offerId/applications/:applicationId/accept : accepter (propriétaire)
   @Post(":applicationId/accept")
   @HttpCode(200)
   async accept(

@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import * as argon2 from "argon2";
 import { EmailAlreadyUsedError, UserNotFoundError } from "./user.errors.js";
-import { User } from "./user.types.js";
+import { User, UserRole } from "./user.types.js";
 import { UsersRepository } from "./users.repository.js";
 
 export type RegisterInput = {
@@ -10,6 +10,7 @@ export type RegisterInput = {
   firstName: string;
   lastName: string;
   phone: string;
+  role: UserRole;
 };
 
 @Injectable()
@@ -26,6 +27,7 @@ export class UsersService {
       firstName: input.firstName.trim(),
       lastName: input.lastName.trim(),
       phone: input.phone.trim(),
+      role: input.role,
       passwordHash,
     });
   }
